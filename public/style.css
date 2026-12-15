@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#163935;font:15px/1.5 system-ui,sans-serif}
+header{background:#103e39;color:white}
+header div,main{max-width:1150px;margin:auto;padding:17px 24px}
+header div,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header b{font-size:24px;letter-spacing:-1px;color:#bbf4db}
+header span,small{font-size:12px;letter-spacing:.04em}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.045em;margin:12px 0 0}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}
+p{color:#526d69;margin:6px 0 18px}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+fieldset{min-width:0;padding:0;border:none;margin:0}
+form,aside{min-width:0}
+section{background:white;border:1px solid #dae6e1;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 14px #14382e05}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0}
+label,.metric{font-size:14px;font-weight:600}
+.box,select{display:flex;align-items:center;gap:4px;background:#f8fbfa;border:1px solid #c7d9d3;border-radius:9px;padding:10px;width:100%;margin-top:6px;height:46px}
+input,select,button{font:inherit;color:inherit}
+input{background:none;border:none;min-width:0;width:100%;outline:none}
+.box:focus-within,select:focus{outline:2px solid #20856b}
+small{color:#517067;white-space:nowrap}
+button{border:none;cursor:pointer;background:transparent;font-weight:600;padding:8px 12px;border-radius:8px}
+.tabs{background:#edf3f0;border-radius:10px;padding:3px;font-size:13px}
+.tabs button[aria-pressed=true],.primary{background:#126652;color:white}
+.primary{padding:13px 24px}
+button:hover{filter:brightness(.9);text-decoration:underline}
+button:disabled{opacity:.5}
+.link{padding:8px 0 0;font-size:13px;color:#166958}
+section p{font-size:13px}
+aside section{border-top:4px solid #218465}
+.metric{padding:14px 10px;margin:8px 0;border-radius:10px;background:#f6f9f8}
+.active{background:#fff1df;color:#864510}
+.track{height:6px;background:#dae5e0;border-radius:6px;margin:9px 0 4px;overflow:hidden}
+.track div{background:#438979;height:100%}
+.active .track div{background:#d17a28}
+aside p:last-child{margin:18px 0 0}
+[role=alert]{color:#983f23}
+@media(max-width:850px){.layout{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:14px}main{padding:12px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}

@@ -1,0 +1,30 @@
+# Node and Python
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Private research data
+data/
+*.csv
+*.xlsx
+verify.json
+*.joblib
+*.pkl
+
+# Local files
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+
+# Required by Render
+!/model.json
+!/public/app.js
+!/package-lock.json
