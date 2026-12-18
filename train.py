@@ -1,4 +1,4 @@
-"""Rebuild the local inference artifact from the original thesis CSV."""
+"""Rebuild the local inference artifact from the original 17-column thesis CSV."""
 import json
 import sys
 from pathlib import Path
@@ -12,20 +12,20 @@ try:
     data = pd.read_csv(sys.argv[1], encoding='utf-8-sig')
 except UnicodeDecodeError:
     data = pd.read_csv(sys.argv[1], encoding='latin1')
-names = ['PM2.5 (µg/m³)','CO2 (ppm)','CO (ppm)','Humidity (%)','Temperature (°C)','AgeYears','job_c','Maritalstatus_c','mold','mosquitorepellants','CookingPlace_c']
+names = ['PM2.5 (µg/m³)','PM10 (µg/m³)','CO2 (ppm)','CO (ppm)','Humidity (%)','Temperature (°C)','AgeYears','Sex','job_c','Maritalstatus_c','mold','mosquitorepellants','CookingPlace_c']
 targets = ['Cough','Wheezing','ShortnessBreath','NasalSymptoms']
-keys = ['pm25','co2','co','humidity','temperature','age','job','marital','mould','repellent','cooking']
+keys = ['pm25','pm10','co2','co','humidity','temperature','age','sex','job','marital','mould','repellent','cooking']
 X = data[names].copy()
 X.columns = keys
 numeric = ['pm25','co2','co','humidity','temperature','age']
-categories = keys[6:]
+categories = keys[8:]
 encoder = OneHotEncoder(sparse_output=False).fit(X[categories])
 def transform(frame):
     return np.column_stack([frame[numeric], encoder.transform(frame[categories])])
 
 artifact = dict(numeric=numeric, categories=categories, rows=len(X), forests=[],
-    options={k:sorted(X[k].unique().tolist()) for k in categories},
-    ranges={k:[float(X[k].min()),float(X[k].max())] for k in numeric})
+    options={k:sorted(X[k].unique().tolist()) for k in keys[7:]},
+    ranges={k:[float(X[k].min()),float(X[k].max())] for k in keys[:7]})
 expected = []
 for target in targets:
     y = data[target].map({'Yes':1,'No':0})

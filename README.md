@@ -9,13 +9,13 @@ Open http://127.0.0.1:3000 in Chrome. Use Fill all fields with example data, the
 Internet is needed for installation. For later runs use npm.cmd start. Stop with Ctrl+C.
 On macOS/Linux use npm instead of npm.cmd. After editing app.jsx run npm.cmd run build.
 React is prebuilt. Express and Node serve the app and model locally. No database or Python required for inference.
-All six personal and household values are manual in both modes. No Symptoms means all four scores are <= 0.5.
+All seven personal and household values are manual in both modes. No Symptoms means all four scores are <= 0.5.
 Scores are mean positive leaf proportions. This is research on reported symptoms, not clinical diagnosis or validated future risk.
 
 ## Automatic mode
 Use DT-06 in transparent TCP server mode on the same network, UART 9600 baud.
 The bridge expects one newline-terminated tab-separated row: CO2, temperature, humidity, PM1, PM2.5, PM10, CO.
-Incomplete rows and Wait are skipped. PM1 and PM10 are ignored. Stop the existing server first.
+Incomplete rows and Wait are skipped. PM1 is ignored. Stop the existing server first.
 PowerShell window 1 in AirSense:
 
     $env:SENSOR_KEY="choose-your-own-key"

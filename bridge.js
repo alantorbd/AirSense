@@ -11,12 +11,12 @@ function connect(){
   const lines = readline.createInterface({input:socket})
   lines.on('line',async line=>{
     const fields=line.split('\t').map(s=>s.trim())
-    if(fields.length!==7 || [0,1,2,4,6].some(i=>!fields[i]||!Number.isFinite(Number(fields[i]))))return
-    const [co2,temperature,humidity,,pm25,,co]=fields.map(Number)
+    if(fields.length!==7 || fields.some(v=>!v||!Number.isFinite(Number(v))))return
+    const [co2,temperature,humidity,,pm25,pm10,co]=fields.map(Number)
     try{
       const response=await fetch('http://127.0.0.1:3000/api/sensor',{
         method:'POST',headers:{'Content-Type':'application/json','X-Sensor-Key':process.env.SENSOR_KEY},
-        body:JSON.stringify({pm25,co2,co,temperature,humidity})
+        body:JSON.stringify({pm25,pm10,co2,co,temperature,humidity})
       })
       console.log('Sensor status',response.status)
     }catch(err){console.error(err.message)}
